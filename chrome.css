@@ -1,5 +1,5 @@
 /* ==========================================================
-   Tabdeck for Zen  (v0.5)
+   Tabdeck for Zen  (v0.6)
    Restyles Firefox's built-in Ctrl+Tab panel (#ctrlTab-panel).
    CSS only. No blur, no animation: the selection moves instantly.
    (Firefox itself waits 200 ms before showing the panel. CSS
@@ -17,14 +17,16 @@
 
   /* ---------- Panel ---------- */
   #ctrlTab-panel {
-    --arc-accent: var(--zen-primary-color, #7aa2f7);
+    --arc-accent: var(--zen-primary-color, var(--zen-colors-primary, #7aa2f7));
     --arc-radius: 14px;
-    --arc-panel: color-mix(in srgb, var(--arc-accent) 14%, rgb(16 16 19));
-    --arc-card-on: rgb(255 255 255 / 0.18);
+    /* Fully opaque: Space color mixed into near-black */
+    --arc-panel: color-mix(in srgb, var(--arc-accent) 22%, rgb(14 14 17));
+    /* Selected card: a lighter, still opaque, version of the panel */
+    --arc-card-on: color-mix(in srgb, white 20%, var(--arc-panel));
 
     --panel-background: var(--arc-panel) !important;
     --panel-color: #fff !important;
-    --panel-border-color: rgb(255 255 255 / 0.14) !important;
+    --panel-border-color: color-mix(in srgb, white 14%, var(--arc-panel)) !important;
     --panel-border-radius: 22px !important;
     --panel-padding: 0 !important;
     --panel-shadow: 0 6px 24px rgba(0, 0, 0, 0.35) !important;
@@ -32,7 +34,9 @@
     appearance: none !important;
     margin: 0 !important;
     padding: 0 !important;
-    background-color: unset !important;
+    background: var(--arc-panel) !important;
+    background-color: var(--arc-panel) !important;
+    border-radius: 22px !important;
     color: #fff !important;
     transition: none !important;
     animation: none !important;
@@ -41,13 +45,18 @@
   /* Some builds paint the panel through ::part(content) */
   #ctrlTab-panel::part(content) {
     background: var(--arc-panel) !important;
+    background-color: var(--arc-panel) !important;
     color: #fff !important;
     transition: none !important;
     animation: none !important;
   }
 
+  /* Paint the inner box too, so no translucent layer shows through */
   #ctrlTab-panel #ctrlTab-previews {
     padding: 14px 12px !important;
+    background: var(--arc-panel) !important;
+    background-color: var(--arc-panel) !important;
+    border-radius: 22px !important;
   }
 
   /* ---------- Cards ---------- */
@@ -113,16 +122,24 @@
     min-width: 0 !important;
   }
 
+  /* No box, border or outline around the icon */
+  #ctrlTab-panel .ctrlTab-favicon-container,
+  #ctrlTab-panel .ctrlTab-favicon-container *,
+  #ctrlTab-panel .ctrlTab-favicon {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: none !important;
+    background-color: transparent !important;
+  }
+
   #ctrlTab-panel .ctrlTab-favicon-container image,
   #ctrlTab-panel .ctrlTab-favicon {
-    width: 20px !important;
-    height: 20px !important;
+    width: 22px !important;
+    height: 22px !important;
     margin: 0 !important;
     padding: 0 !important;
     border-radius: 5px !important;
-    background: none !important;
-    background-color: transparent !important;
-    box-shadow: none !important;
   }
 
   /* ---------- Titles ---------- */
