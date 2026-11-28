@@ -1,0 +1,187 @@
+/* ==========================================================
+   Tabdeck for Zen  (v0.3)
+   Restyles Firefox's built-in Ctrl+Tab panel (#ctrlTab-panel).
+   CSS only. No blur, no animation: the selection moves instantly.
+   (Firefox itself waits 200 ms before showing the panel. CSS
+   cannot change that. A quick tap still flips tabs instantly.)
+
+   Needs: Settings > General > Tabs > "Ctrl+Tab cycles through
+   tabs in recently used order" turned ON.
+
+   Colors: panel = near-black tinted by the Space color,
+   text = white, selection ring = lightened Space color.
+   That keeps text above 7:1 and the ring above 3:1 for any Space.
+   ========================================================== */
+
+@-moz-document url-prefix("chrome:") {
+
+  /* ---------- Panel ---------- */
+  #ctrlTab-panel {
+    --arc-accent: var(--zen-primary-color, #7aa2f7);
+    --arc-radius: 14px;
+    --arc-panel: color-mix(in srgb, var(--arc-accent) 12%, rgb(18 18 20 / 0.97));
+    --arc-ring: color-mix(in srgb, var(--arc-accent) 55%, white);
+    --arc-card-on: color-mix(in srgb, var(--arc-accent) 30%, rgb(24 24 28));
+
+    --panel-background: var(--arc-panel) !important;
+    --panel-color: #fff !important;
+    --panel-border-color: color-mix(in srgb, var(--arc-accent) 45%, transparent) !important;
+    --panel-border-radius: 22px !important;
+    --panel-padding: 0 !important;
+    --panel-shadow: 0 6px 24px rgba(0, 0, 0, 0.35) !important;
+
+    appearance: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: unset !important;
+    color: #fff !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* Some builds paint the panel through ::part(content) */
+  #ctrlTab-panel::part(content) {
+    background: var(--arc-panel) !important;
+    color: #fff !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  #ctrlTab-panel #ctrlTab-previews {
+    padding: 14px 12px !important;
+  }
+
+  /* ---------- Cards ---------- */
+  #ctrlTab-panel .ctrlTab-preview {
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #fff !important;
+    text-shadow: none !important;
+    border-radius: var(--arc-radius) !important;
+    transition: none !important;
+  }
+
+  #ctrlTab-panel .ctrlTab-preview-inner,
+  #ctrlTab-panel #ctrlTab-showAll {
+    margin: 0 !important;
+    padding: 6px !important;
+    border: 2px solid transparent !important;
+    border-radius: var(--arc-radius) !important;
+    transition: none !important;
+  }
+
+  /* Thumbnails: rounded, unselected ones slightly dimmed */
+  #ctrlTab-panel .ctrlTab-canvas,
+  #ctrlTab-panel .ctrlTab-canvas img,
+  #ctrlTab-panel .ctrlTab-canvas canvas {
+    border-radius: calc(var(--arc-radius) - 5px) !important;
+    overflow: hidden !important;
+  }
+
+  #ctrlTab-panel .ctrlTab-preview:not(:focus) .ctrlTab-canvas {
+    opacity: 0.8 !important;
+  }
+
+  /* Selected card: Space-tinted fill + lightened ring */
+  #ctrlTab-panel .ctrlTab-preview:focus > .ctrlTab-preview-inner,
+  #ctrlTab-panel #ctrlTab-showAll:focus {
+    background-color: var(--arc-card-on) !important;
+    border-color: var(--arc-ring) !important;
+    text-shadow: none !important;
+  }
+
+  /* ---------- Favicon badge (bigger than v0.2) ---------- */
+  #ctrlTab-panel .ctrlTab-favicon-container image,
+  #ctrlTab-panel .ctrlTab-favicon[src] {
+    width: 46px !important;
+    height: 46px !important;
+    padding: 7px !important;
+    margin-top: -48px !important;
+    margin-bottom: 2px !important;
+    margin-inline-end: -6px !important;
+    border-radius: 12px !important;
+    background-color: #f4f4f6 !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  /* ---------- Titles ---------- */
+  #ctrlTab-panel .ctrlTab-label {
+    margin: 4px 0 0 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: rgb(255 255 255 / 0.86) !important;
+  }
+
+  #ctrlTab-panel .ctrlTab-preview:focus .ctrlTab-label {
+    color: #fff !important;
+  }
+
+  /* ---------- "Show all tabs" pill ---------- */
+  #ctrlTab-panel #ctrlTab-showAll {
+    color: #fff !important;
+    background-color: rgb(255 255 255 / 0.1) !important;
+    margin-top: 0.4em !important;
+    padding: 5px 14px !important;
+    border-radius: 999px !important;
+  }
+
+  /* ==========================================================
+     Lite mode: icons only, macOS Cmd+Tab style.
+     Firefox sizes the panel as if thumbnails were visible
+     (canvas width x 1.25 x tab count), which made the gaps huge.
+     Here the panel shrinks to fit the icons.
+     ========================================================== */
+  @media (-moz-pref("mod.arc_ctrltab.lite_mode")) {
+    #ctrlTab-panel {
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: none !important;
+    }
+
+    #ctrlTab-panel #ctrlTab-previews {
+      padding: 12px 10px !important;
+      justify-content: center !important;
+    }
+
+    #ctrlTab-panel .ctrlTab-preview {
+      flex: 0 0 auto !important;
+      width: 100px !important;
+      min-width: 100px !important;
+      max-width: 100px !important;
+    }
+
+    #ctrlTab-panel .ctrlTab-preview-inner {
+      width: 100% !important;
+      padding: 12px 6px 8px !important;
+      align-items: center !important;
+    }
+
+    #ctrlTab-panel .ctrlTab-canvas {
+      display: none !important;
+    }
+
+    #ctrlTab-panel .ctrlTab-favicon-container {
+      justify-content: center !important;
+      margin: 0 !important;
+    }
+
+    #ctrlTab-panel .ctrlTab-favicon-container image,
+    #ctrlTab-panel .ctrlTab-favicon[src] {
+      width: 56px !important;
+      height: 56px !important;
+      padding: 0 !important;
+      margin: 0 0 8px !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+
+    #ctrlTab-panel .ctrlTab-label {
+      flex: none !important;
+      width: 88px !important;
+      max-width: 88px !important;
+      margin: 0 !important;
+      font-size: 12px !important;
+      text-align: center !important;
+    }
+  }
+}

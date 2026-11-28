@@ -1,0 +1,7 @@
+[
+  {
+    "property": "mod.arc_ctrltab.lite_mode",
+    "label": "Lite mode (icons only, no thumbnails)",
+    "type": "checkbox"
+  }
+]
