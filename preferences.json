@@ -3,10 +3,5 @@
     "property": "mod.arc_ctrltab.lite_mode",
     "label": "Lite mode (icons only, no thumbnails)",
     "type": "checkbox"
-  },
-  {
-    "property": "mod.arc_ctrltab.blur_mode",
-    "label": "Blur mode (frosted glass panel)",
-    "type": "checkbox"
   }
 ]

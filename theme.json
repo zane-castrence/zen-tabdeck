@@ -3,7 +3,7 @@
   "name": "Tabdeck",
   "description": "Card-style Ctrl+Tab switcher that follows the current Space color. Tight spacing, readable contrast, optional icon-only lite mode.",
   "author": "Zane",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "style": "chrome.css",
   "preferences": "preferences.json"
 }

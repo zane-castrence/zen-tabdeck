@@ -1,17 +1,16 @@
 /* ==========================================================
-   Tabdeck for Zen  (v0.4)
+   Tabdeck for Zen  (v0.5)
    Restyles Firefox's built-in Ctrl+Tab panel (#ctrlTab-panel).
-   CSS only. No animation: the selection moves instantly.
-   Blur mode is optional (off by default, solid dark panel).
+   CSS only. No blur, no animation: the selection moves instantly.
    (Firefox itself waits 200 ms before showing the panel. CSS
    cannot change that. A quick tap still flips tabs instantly.)
 
    Needs: Settings > General > Tabs > "Ctrl+Tab cycles through
    tabs in recently used order" turned ON.
 
-   Colors: panel = near-black tinted by the Space color,
-   text = white, selection ring = lightened Space color.
-   That keeps text above 7:1 and the ring above 3:1 for any Space.
+   Look (Dia style): solid dark panel tinted by the Space color.
+   Cards have no background. Only the selected card is lit, by a
+   lighter fill. Each card = thumbnail, then icon + title on one row.
    ========================================================== */
 
 @-moz-document url-prefix("chrome:") {
@@ -20,14 +19,12 @@
   #ctrlTab-panel {
     --arc-accent: var(--zen-primary-color, #7aa2f7);
     --arc-radius: 14px;
-    --arc-panel: color-mix(in srgb, var(--arc-accent) 10%, rgb(14 14 16));
-    --arc-card: color-mix(in srgb, var(--arc-accent) 6%, rgb(24 24 27));
-    --arc-ring: color-mix(in srgb, var(--arc-accent) 55%, white);
-    --arc-card-on: color-mix(in srgb, var(--arc-accent) 30%, rgb(24 24 28));
+    --arc-panel: color-mix(in srgb, var(--arc-accent) 14%, rgb(16 16 19));
+    --arc-card-on: rgb(255 255 255 / 0.18);
 
     --panel-background: var(--arc-panel) !important;
     --panel-color: #fff !important;
-    --panel-border-color: color-mix(in srgb, var(--arc-accent) 45%, transparent) !important;
+    --panel-border-color: rgb(255 255 255 / 0.14) !important;
     --panel-border-radius: 22px !important;
     --panel-padding: 0 !important;
     --panel-shadow: 0 6px 24px rgba(0, 0, 0, 0.35) !important;
@@ -63,59 +60,82 @@
     transition: none !important;
   }
 
+  /* Card body: thumbnail on top, icon + title on one row below */
   #ctrlTab-panel .ctrlTab-preview-inner,
   #ctrlTab-panel #ctrlTab-showAll {
     margin: 0 !important;
-    padding: 6px !important;
-    border: 2px solid transparent !important;
+    padding: 8px 8px 10px !important;
+    border: 0 !important;
     border-radius: var(--arc-radius) !important;
+    background: none !important;
+    background-color: transparent !important;
     transition: none !important;
   }
 
-  /* Thumbnails: rounded, unselected ones slightly dimmed */
+  #ctrlTab-panel .ctrlTab-preview-inner {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    grid-template-areas:
+      "canvas canvas"
+      "icon   title" !important;
+    column-gap: 8px !important;
+    row-gap: 8px !important;
+    align-items: center !important;
+  }
+
+  /* Thumbnails: rounded */
+  #ctrlTab-panel .ctrlTab-canvas {
+    grid-area: canvas !important;
+    margin: 0 !important;
+  }
+
   #ctrlTab-panel .ctrlTab-canvas,
   #ctrlTab-panel .ctrlTab-canvas img,
   #ctrlTab-panel .ctrlTab-canvas canvas {
-    border-radius: calc(var(--arc-radius) - 5px) !important;
+    border-radius: calc(var(--arc-radius) - 6px) !important;
     overflow: hidden !important;
   }
 
-  #ctrlTab-panel .ctrlTab-preview:not(:focus) .ctrlTab-canvas {
-    opacity: 0.8 !important;
-  }
-
-  /* Solid dark fill behind every card, so page text never shows through */
-  #ctrlTab-panel .ctrlTab-preview:not(:focus) > .ctrlTab-preview-inner {
-    background-color: var(--arc-card) !important;
-  }
-
-  /* Selected card: Space-tinted fill + lightened ring */
+  /* Selected card: the only card with a background */
   #ctrlTab-panel .ctrlTab-preview:focus > .ctrlTab-preview-inner,
   #ctrlTab-panel #ctrlTab-showAll:focus {
     background-color: var(--arc-card-on) !important;
-    border-color: var(--arc-ring) !important;
     text-shadow: none !important;
   }
 
-  /* ---------- Favicon badge (bigger than v0.2) ---------- */
+  /* ---------- Favicon: left of the title ---------- */
+  #ctrlTab-panel .ctrlTab-favicon-container {
+    grid-area: icon !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+
   #ctrlTab-panel .ctrlTab-favicon-container image,
-  #ctrlTab-panel .ctrlTab-favicon[src] {
-    width: 46px !important;
-    height: 46px !important;
-    padding: 7px !important;
-    margin-top: -48px !important;
-    margin-bottom: 2px !important;
-    margin-inline-end: -6px !important;
-    border-radius: 12px !important;
-    background-color: #f4f4f6 !important;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35) !important;
+  #ctrlTab-panel .ctrlTab-favicon {
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 5px !important;
+    background: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
   }
 
   /* ---------- Titles ---------- */
   #ctrlTab-panel .ctrlTab-label {
-    margin: 4px 0 0 !important;
+    grid-area: title !important;
+    margin: 0 !important;
+    min-width: 0 !important;
     font-size: 13px !important;
     font-weight: 500 !important;
+    text-align: start !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
     color: rgb(255 255 255 / 0.86) !important;
   }
 
@@ -126,27 +146,9 @@
   /* ---------- "Show all tabs" pill ---------- */
   #ctrlTab-panel #ctrlTab-showAll {
     color: #fff !important;
-    background-color: rgb(255 255 255 / 0.1) !important;
     margin-top: 0.4em !important;
     padding: 5px 14px !important;
     border-radius: 999px !important;
-  }
-
-  /* ==========================================================
-     Blur mode (optional): frosted glass instead of a solid panel.
-     Strong blur + dark tint keeps page text unreadable behind it.
-     ========================================================== */
-  @media (-moz-pref("mod.arc_ctrltab.blur_mode")) {
-    #ctrlTab-panel {
-      --arc-panel: color-mix(in srgb, var(--arc-accent) 10%, rgb(14 14 16 / 0.62));
-      --arc-card: rgb(255 255 255 / 0.06);
-      backdrop-filter: blur(32px) saturate(1.3) !important;
-      -webkit-backdrop-filter: blur(32px) saturate(1.3) !important;
-    }
-
-    #ctrlTab-panel::part(content) {
-      backdrop-filter: blur(32px) saturate(1.3) !important;
-    }
   }
 
   /* ==========================================================
@@ -174,7 +176,10 @@
       max-width: 100px !important;
     }
 
+    /* Back to a centered column: icon on top, title below */
     #ctrlTab-panel .ctrlTab-preview-inner {
+      display: flex !important;
+      flex-direction: column !important;
       width: 100% !important;
       padding: 12px 6px 8px !important;
       align-items: center !important;
@@ -186,24 +191,19 @@
 
     #ctrlTab-panel .ctrlTab-favicon-container {
       justify-content: center !important;
-      margin: 0 !important;
     }
 
     #ctrlTab-panel .ctrlTab-favicon-container image,
-    #ctrlTab-panel .ctrlTab-favicon[src] {
+    #ctrlTab-panel .ctrlTab-favicon {
       width: 56px !important;
       height: 56px !important;
-      padding: 0 !important;
       margin: 0 0 8px !important;
-      background-color: transparent !important;
-      box-shadow: none !important;
     }
 
     #ctrlTab-panel .ctrlTab-label {
       flex: none !important;
       width: 88px !important;
       max-width: 88px !important;
-      margin: 0 !important;
       font-size: 12px !important;
       text-align: center !important;
     }
