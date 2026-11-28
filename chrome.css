@@ -1,7 +1,8 @@
 /* ==========================================================
-   Tabdeck for Zen  (v0.3)
+   Tabdeck for Zen  (v0.4)
    Restyles Firefox's built-in Ctrl+Tab panel (#ctrlTab-panel).
-   CSS only. No blur, no animation: the selection moves instantly.
+   CSS only. No animation: the selection moves instantly.
+   Blur mode is optional (off by default, solid dark panel).
    (Firefox itself waits 200 ms before showing the panel. CSS
    cannot change that. A quick tap still flips tabs instantly.)
 
@@ -19,7 +20,8 @@
   #ctrlTab-panel {
     --arc-accent: var(--zen-primary-color, #7aa2f7);
     --arc-radius: 14px;
-    --arc-panel: color-mix(in srgb, var(--arc-accent) 12%, rgb(18 18 20 / 0.97));
+    --arc-panel: color-mix(in srgb, var(--arc-accent) 10%, rgb(14 14 16));
+    --arc-card: color-mix(in srgb, var(--arc-accent) 6%, rgb(24 24 27));
     --arc-ring: color-mix(in srgb, var(--arc-accent) 55%, white);
     --arc-card-on: color-mix(in srgb, var(--arc-accent) 30%, rgb(24 24 28));
 
@@ -82,6 +84,11 @@
     opacity: 0.8 !important;
   }
 
+  /* Solid dark fill behind every card, so page text never shows through */
+  #ctrlTab-panel .ctrlTab-preview:not(:focus) > .ctrlTab-preview-inner {
+    background-color: var(--arc-card) !important;
+  }
+
   /* Selected card: Space-tinted fill + lightened ring */
   #ctrlTab-panel .ctrlTab-preview:focus > .ctrlTab-preview-inner,
   #ctrlTab-panel #ctrlTab-showAll:focus {
@@ -123,6 +130,23 @@
     margin-top: 0.4em !important;
     padding: 5px 14px !important;
     border-radius: 999px !important;
+  }
+
+  /* ==========================================================
+     Blur mode (optional): frosted glass instead of a solid panel.
+     Strong blur + dark tint keeps page text unreadable behind it.
+     ========================================================== */
+  @media (-moz-pref("mod.arc_ctrltab.blur_mode")) {
+    #ctrlTab-panel {
+      --arc-panel: color-mix(in srgb, var(--arc-accent) 10%, rgb(14 14 16 / 0.62));
+      --arc-card: rgb(255 255 255 / 0.06);
+      backdrop-filter: blur(32px) saturate(1.3) !important;
+      -webkit-backdrop-filter: blur(32px) saturate(1.3) !important;
+    }
+
+    #ctrlTab-panel::part(content) {
+      backdrop-filter: blur(32px) saturate(1.3) !important;
+    }
   }
 
   /* ==========================================================

@@ -2,7 +2,7 @@
 
 A Zen Browser mod that restyles the Ctrl+Tab panel: a card layout inspired by Arc and Dia, tight spacing, Space-colored selection, and an optional icon-only "Lite mode" modeled on the old macOS Cmd+Tab.
 
-CSS only. No blur, no animation. It restyles Firefox's built-in panel (`#ctrlTab-panel`), so it adds almost no CPU or GPU cost.
+CSS only. No animation. Optional blur mode (off by default). It restyles Firefox's built-in panel (`#ctrlTab-panel`), so it adds almost no CPU or GPU cost.
 
 ## Install (macOS, about 3 min)
 
@@ -15,7 +15,7 @@ CSS only. No blur, no animation. It restyles Firefox's built-in panel (`#ctrlTab
   "id": "b3c1f8a2-6d4e-4f7a-9a52-2e7c1d0a8f31",
   "name": "Tabdeck",
   "author": "Zane",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "enabled": true,
   "isLocal": true,
   "style": "chrome.css",
@@ -31,7 +31,10 @@ After you edit `chrome.css`: quit Zen, replace the file, reopen, then switch the
 
 ## Options
 
-Settings > Zen Mods > Tabdeck: "Lite mode (icons only, no thumbnails)".
+Settings > Zen Mods > Tabdeck:
+
+- "Lite mode (icons only, no thumbnails)"
+- "Blur mode (frosted glass panel)"
 
 ## Known limits
 
