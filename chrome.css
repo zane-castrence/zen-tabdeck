@@ -1,5 +1,5 @@
 /* ==========================================================
-   Tabdeck for Zen  (v0.6.2)
+   Tabdeck for Zen  (v0.6.3)
    Restyles Firefox's built-in Ctrl+Tab panel (#ctrlTab-panel).
    CSS only. No blur, no animation: the selection moves instantly.
    (Firefox itself waits 200 ms before showing the panel. CSS
@@ -25,27 +25,30 @@
     --arc-card-on: color-mix(in oklab, var(--arc-panel), white 22%);
     --arc-ring: color-mix(in srgb, white 45%, var(--arc-panel));
 
-    --panel-background: var(--arc-panel) !important;
-    --panel-color: #fff !important;
+    /* Firefox paints the panel on an inner box (::part(content)) and
+       reads these exact variable names (see toolkit popup.css). The
+       outer #ctrlTab-panel stays transparent, so nothing can show
+       outside the inner box. */
+    --panel-background-color: var(--arc-panel) !important;
+    --panel-text-color: #fff !important;
     --panel-border-color: transparent !important;
     --panel-border-radius: 22px !important;
     --panel-padding: 0 !important;
-    --panel-shadow-margin: 0px !important;
-    --panel-shadow: 0 6px 24px rgba(0, 0, 0, 0.35) !important;
+    --panel-box-shadow-margin: 0px !important;
+    --panel-box-shadow: none !important;
 
     appearance: none !important;
     margin: 0 !important;
     padding: 0 !important;
-    background: var(--arc-panel) !important;
-    background-color: var(--arc-panel) !important;
+    background: none !important;
+    background-color: transparent !important;
     border: 0 !important;
-    border-radius: 22px !important;
     color: #fff !important;
     transition: none !important;
     animation: none !important;
   }
 
-  /* Some builds paint the panel through ::part(content) */
+  /* Same look, set directly in case a build ignores the variables */
   #ctrlTab-panel::part(content) {
     margin: 0 !important;
     border: 0 !important;
