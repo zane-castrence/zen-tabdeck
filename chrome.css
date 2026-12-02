@@ -1,5 +1,5 @@
 /* ==========================================================
-   Tabdeck for Zen  (v0.6.3)
+   Tabdeck for Zen  (v0.7)
    Restyles Firefox's built-in Ctrl+Tab panel (#ctrlTab-panel).
    CSS only. No blur, no animation: the selection moves instantly.
    (Firefox itself waits 200 ms before showing the panel. CSS
@@ -176,6 +176,17 @@
 
   #ctrlTab-panel .ctrlTab-preview:focus .ctrlTab-label {
     color: #fff !important;
+  }
+
+  /* Unselected cards sit back as a whole: thumbnail (above), icon and
+     title. Title stays at 62% white, which is still 4.8:1 or better on
+     the lightest possible panel (white Space color). */
+  #ctrlTab-panel .ctrlTab-preview:not(:focus) .ctrlTab-label {
+    color: rgb(255 255 255 / 0.62) !important;
+  }
+
+  #ctrlTab-panel .ctrlTab-preview:not(:focus) .ctrlTab-favicon-container {
+    opacity: 0.62 !important;
   }
 
   /* ---------- "Show all tabs" pill ---------- */

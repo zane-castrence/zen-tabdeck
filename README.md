@@ -15,7 +15,7 @@ CSS only. No blur, no animation. It restyles Firefox's built-in panel (`#ctrlTab
   "id": "b3c1f8a2-6d4e-4f7a-9a52-2e7c1d0a8f31",
   "name": "Tabdeck",
   "author": "Zane",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "enabled": true,
   "isLocal": true,
   "style": "chrome.css",
