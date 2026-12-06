@@ -40,21 +40,19 @@ accents = {
     "blue #7aa2f7": (122, 162, 247, 1),
 }
 
-print(f"{'accent':16} {'text/panel':>10} {'dim label/panel':>16} {'text/selected':>14} {'ring/panel':>11}")
-worst = [99, 99, 99, 99]
+print(f"{'accent':16} {'text/panel':>10} {'unsel/panel':>12} {'text/selected':>14}")
+worst = [99, 99, 99]
 for name, acc in accents.items():
-    panel = over(mix(acc, 0.12, (18, 18, 20, 0.97)), (0, 0, 0))
-    ring = mix(acc, 0.55, WHITE)[:3]
-    card_on = mix(acc, 0.30, (24, 24, 28, 1))[:3]
-    dim_label = over((255, 255, 255, 0.86), panel)
+    panel = mix(acc, 0.10, (42, 42, 44, 1))[:3]
+    card_on = mix(WHITE, 0.28, (*panel, 1))[:3]
+    unsel_label = over((255, 255, 255, 0.72), panel)
     r = (
         ratio((255, 255, 255), panel),
-        ratio(dim_label, panel),
+        ratio(unsel_label, panel),
         ratio((255, 255, 255), card_on),
-        ratio(ring, panel),
     )
     worst = [min(w, v) for w, v in zip(worst, r)]
-    print(f"{name:16} {r[0]:10.1f} {r[1]:16.1f} {r[2]:14.1f} {r[3]:11.1f}")
-print(f"{'WORST':16} {worst[0]:10.1f} {worst[1]:16.1f} {worst[2]:14.1f} {worst[3]:11.1f}")
-print("Targets: text >= 4.5 (AA), ring >= 3.0 (non-text)")
-sys.exit(0 if worst[0] >= 4.5 and worst[1] >= 4.5 and worst[2] >= 4.5 and worst[3] >= 3.0 else 1)
+    print(f"{name:16} {r[0]:10.1f} {r[1]:12.1f} {r[2]:14.1f}")
+print(f"{'WORST':16} {worst[0]:10.1f} {worst[1]:12.1f} {worst[2]:14.1f}")
+print("Targets: text >= 4.5 (AA)")
+sys.exit(0 if worst[0] >= 4.5 and worst[1] >= 4.5 and worst[2] >= 4.5 else 1)

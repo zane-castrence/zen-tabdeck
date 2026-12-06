@@ -1,5 +1,5 @@
 /* ==========================================================
-   Tabdeck for Zen  (v0.7)
+   Tabdeck for Zen  (v0.8)
    Restyles Firefox's built-in Ctrl+Tab panel (#ctrlTab-panel).
    CSS only. No blur, no animation: the selection moves instantly.
    (Firefox itself waits 200 ms before showing the panel. CSS
@@ -19,11 +19,12 @@
   #ctrlTab-panel {
     --arc-accent: var(--zen-primary-color, var(--zen-colors-primary, #7aa2f7));
     --arc-radius: 14px;
-    /* Fully opaque: Space color mixed into near-black */
-    --arc-panel: color-mix(in srgb, var(--arc-accent) 22%, rgb(14 14 17));
-    /* Selected card: a lighter, still opaque, version of the panel */
-    --arc-card-on: color-mix(in oklab, var(--arc-panel), white 22%);
-    --arc-ring: color-mix(in srgb, white 45%, var(--arc-panel));
+    /* Fully opaque Dia charcoal, subtly tinted by the Space color */
+    --arc-panel: color-mix(in srgb, var(--arc-accent) 10%, rgb(42 42 44));
+    /* Crisp 1px outer hairline border like Dia */
+    --arc-border: color-mix(in srgb, white 14%, var(--arc-panel));
+    /* Selected card: clean, solid lighter gray fill (no outline ring) */
+    --arc-card-on: color-mix(in srgb, white 28%, var(--arc-panel));
 
     /* Firefox paints the panel on an inner box (::part(content)) and
        reads these exact variable names (see toolkit popup.css). The
@@ -31,7 +32,7 @@
        outside the inner box. */
     --panel-background-color: var(--arc-panel) !important;
     --panel-text-color: #fff !important;
-    --panel-border-color: transparent !important;
+    --panel-border-color: var(--arc-border) !important;
     --panel-border-radius: 22px !important;
     --panel-padding: 0 !important;
     --panel-box-shadow-margin: 0px !important;
@@ -48,25 +49,37 @@
     animation: none !important;
   }
 
-  /* Same look, set directly in case a build ignores the variables */
-  #ctrlTab-panel::part(content) {
-    margin: 0 !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    border-radius: 22px !important;
-    background: var(--arc-panel) !important;
-    background-color: var(--arc-panel) !important;
-    color: #fff !important;
-    transition: none !important;
-    animation: none !important;
+  /* Zen 1.25.1b macOS bug workaround: zen-panel-ui.css sets opacity: 0 on
+     :is(panel, menupopup)[nonnative]:not([animate="false"])::part(content),
+     leaving non-arrow panels like #ctrlTab-panel invisible. Because Zen loads
+     mods as a user stylesheet, ::part(content) doesn't match here, while
+     slot[part="content"] matches inside the shadow root. Scope via an
+     inherited custom property so other panels keep Zen's fade-in. */
+  @media (-moz-platform: macos) and (not (prefers-reduced-motion)) {
+    :is(panel, menupopup)[nonnative]:not([animate="false"]) {
+      --arc-slot-opacity: 0;
+    }
+
+    :is(panel, menupopup)[nonnative]:is([animate="false"], [animate="open"]) {
+      --arc-slot-opacity: 1;
+    }
+
+    #ctrlTab-panel {
+      --arc-slot-opacity: 1;
+    }
+
+    slot[part="content"] {
+      opacity: var(--arc-slot-opacity, 1) !important;
+    }
   }
 
   /* Paint the inner box too, so no translucent layer shows through */
   #ctrlTab-panel #ctrlTab-previews {
-    padding: 8px 6px !important;
+    padding: 12px !important;
+    gap: 6px !important;
     background: var(--arc-panel) !important;
     background-color: var(--arc-panel) !important;
-    border-radius: 22px !important;
+    border-radius: 21px !important;
   }
 
   /* ---------- Cards ---------- */
@@ -83,7 +96,7 @@
   #ctrlTab-panel .ctrlTab-preview-inner,
   #ctrlTab-panel #ctrlTab-showAll {
     margin: 0 !important;
-    padding: 8px 8px 10px !important;
+    padding: 9px 9px 11px !important;
     border: 0 !important;
     border-radius: var(--arc-radius) !important;
     background: none !important;
@@ -97,15 +110,16 @@
     grid-template-areas:
       "canvas canvas"
       "icon   title" !important;
-    column-gap: 8px !important;
-    row-gap: 8px !important;
+    column-gap: 7px !important;
+    row-gap: 9px !important;
     align-items: center !important;
   }
 
-  /* Thumbnails: rounded */
+  /* Thumbnails: crisp concentric rounding */
   #ctrlTab-panel .ctrlTab-canvas {
     grid-area: canvas !important;
     margin: 0 !important;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25) !important;
   }
 
   #ctrlTab-panel .ctrlTab-canvas,
@@ -115,18 +129,17 @@
     overflow: hidden !important;
   }
 
-  /* Unselected thumbnails sit back a little, so the selected one pops */
+  /* Unselected thumbnails stay crisp, only subtly quieter */
   #ctrlTab-panel .ctrlTab-preview:not(:focus) .ctrlTab-canvas {
-    opacity: 0.78 !important;
+    opacity: 0.92 !important;
   }
 
   /* Selected card: the only card with a background.
-     Lighter step of the panel (same hue) + a thin ring, so the
-     selection does not depend on color alone. */
+     Clean lighter gray fill with no border ring, matching Dia. */
   #ctrlTab-panel .ctrlTab-preview:focus > .ctrlTab-preview-inner,
   #ctrlTab-panel #ctrlTab-showAll:focus {
     background-color: var(--arc-card-on) !important;
-    box-shadow: inset 0 0 0 1.5px var(--arc-ring) !important;
+    box-shadow: none !important;
     text-shadow: none !important;
   }
 
@@ -134,7 +147,7 @@
   #ctrlTab-panel .ctrlTab-favicon-container {
     grid-area: icon !important;
     position: static !important;
-    margin: 0 !important;
+    margin: 0 0 0 3px !important;
     padding: 0 !important;
     width: auto !important;
     min-width: 0 !important;
@@ -153,11 +166,11 @@
 
   #ctrlTab-panel .ctrlTab-favicon-container image,
   #ctrlTab-panel .ctrlTab-favicon {
-    width: 22px !important;
-    height: 22px !important;
+    width: 16px !important;
+    height: 16px !important;
     margin: 0 !important;
     padding: 0 !important;
-    border-radius: 5px !important;
+    border-radius: 4px !important;
   }
 
   /* ---------- Titles ---------- */
@@ -165,28 +178,29 @@
     grid-area: title !important;
     margin: 0 !important;
     min-width: 0 !important;
-    font-size: 13px !important;
+    font-size: 12.5px !important;
     font-weight: 500 !important;
+    letter-spacing: -0.01em !important;
     text-align: start !important;
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
-    color: rgb(255 255 255 / 0.86) !important;
+    color: rgb(255 255 255 / 0.72) !important;
   }
 
   #ctrlTab-panel .ctrlTab-preview:focus .ctrlTab-label {
     color: #fff !important;
+    font-weight: 600 !important;
   }
 
-  /* Unselected cards sit back as a whole: thumbnail (above), icon and
-     title. Title stays at 62% white, which is still 4.8:1 or better on
-     the lightest possible panel (white Space color). */
+  /* Unselected cards keep crisp icons and softer 72% white titles
+     (>= 6.3:1 contrast even on the lightest white Space accent). */
   #ctrlTab-panel .ctrlTab-preview:not(:focus) .ctrlTab-label {
-    color: rgb(255 255 255 / 0.62) !important;
+    color: rgb(255 255 255 / 0.72) !important;
   }
 
   #ctrlTab-panel .ctrlTab-preview:not(:focus) .ctrlTab-favicon-container {
-    opacity: 0.62 !important;
+    opacity: 0.9 !important;
   }
 
   /* ---------- "Show all tabs" pill ---------- */
@@ -199,20 +213,35 @@
 
   /* ==========================================================
      Lite mode: icons only, macOS Cmd+Tab style.
-     Firefox sizes the panel as if thumbnails were visible
-     (canvas width x 1.25 x tab count), which made the gaps huge.
-     Here the panel shrinks to fit the icons.
+     Firefox opens #ctrlTab-panel at (availWidth - width) / 2 using
+     the thumbnail width, so shrinking the panel itself shifts it
+     left of center. Keep the outer panel at Firefox's centered
+     width (transparent) and center the fitted dock inside.
      ========================================================== */
   @media (-moz-pref("mod.arc_ctrltab.lite_mode")) {
     #ctrlTab-panel {
-      width: auto !important;
-      min-width: 0 !important;
-      max-width: none !important;
+      --panel-background-color: transparent !important;
+      --panel-border-color: transparent !important;
     }
 
     #ctrlTab-panel #ctrlTab-previews {
+      display: flex !important;
+      width: fit-content !important;
+      margin-inline: auto !important;
+      align-self: center !important;
       padding: 12px 10px !important;
       justify-content: center !important;
+      border: 1px solid var(--arc-border) !important;
+      border-radius: 22px !important;
+    }
+
+    #ctrlTab-panel #ctrlTab-showAll {
+      background-color: var(--arc-panel) !important;
+      border: 1px solid var(--arc-border) !important;
+    }
+
+    #ctrlTab-panel #ctrlTab-showAll:focus {
+      background-color: var(--arc-card-on) !important;
     }
 
     #ctrlTab-panel .ctrlTab-preview {
@@ -237,6 +266,7 @@
 
     #ctrlTab-panel .ctrlTab-favicon-container {
       justify-content: center !important;
+      margin: 0 !important;
     }
 
     #ctrlTab-panel .ctrlTab-favicon-container image,
