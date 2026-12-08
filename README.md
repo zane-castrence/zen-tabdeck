@@ -6,15 +6,21 @@ I built this because Firefox's stock Ctrl+Tab panel feels out of place in Zen an
 
 It's plain CSS with no blur and no transition delay, so moving between tabs stays instant. If you'd rather skip thumbnails, there's also a Lite mode that turns the panel into a centered icon dock like macOS Cmd+Tab.
 
-## Setup
+## Install
 
-1. Install Tabdeck from Zen Mods (`Settings > Zen Mods > Explore Mods`).
-2. Go to `Settings > General > Tabs` and turn on "Ctrl+Tab cycles through tabs in recently used order".
-3. Disable any other Ctrl+Tab mod (like Better CtrlTab Panel) so they don't fight each other.
+No extra tools or terminal commands needed.
 
-## Options
+1. Download [chrome.css](chrome.css) (click the file, then click the download button at the top right).
+2. In Zen, open `about:support`, find "Profile Folder", and click "Open Folder".
+3. Open the `chrome` folder inside (create one if it isn't there), rename `chrome.css` to `userChrome.css`, and drop it in. If you already have a `userChrome.css`, paste the contents of `chrome.css` at the bottom instead.
+4. Open `about:config`, search for `toolkit.legacyUserProfileCustomizations.stylesheets`, and make sure it's set to `true`.
+5. Go to `Settings > General > Tabs` and turn on "Ctrl+Tab cycles through tabs in recently used order", then restart Zen.
 
-In `Settings > Zen Mods > Tabdeck`, you can toggle "Lite mode (icons only, no thumbnails)" if you want a smaller dock without tab previews.
+If you have another Ctrl+Tab mod installed (like Better CtrlTab Panel), disable it so the two don't clash.
+
+## Lite mode (icons only)
+
+Want a smaller icon-only dock without thumbnails? Open `about:config`, type `mod.arc_ctrltab.lite_mode`, pick Boolean, click the `+` button, and set it to `true`. Set it back to `false` anytime to bring thumbnails back.
 
 ## Good to know
 
@@ -23,7 +29,7 @@ In `Settings > Zen Mods > Tabdeck`, you can toggle "Lite mode (icons only, no th
 - Built and tested on macOS (Zen 1.25.1b). It should work on Windows and Linux too, I just haven't tested those yet.
 
 <details>
-<summary>Manual install (for local testing)</summary>
+<summary>Install as a local Zen Mod instead (adds a checkbox in Settings)</summary>
 
 1. Open `about:support` in Zen, find "Profile Folder", and click "Open Folder".
 2. Create `chrome/zen-themes/b3c1f8a2-6d4e-4f7a-9a52-2e7c1d0a8f31/` and copy `chrome.css`, `preferences.json`, and `theme.json` inside.
@@ -42,6 +48,6 @@ In `Settings > Zen Mods > Tabdeck`, you can toggle "Lite mode (icons only, no th
 }
 ```
 
-4. Quit Zen (`Cmd+Q`) and reopen it. If the panel still looks stock, open `about:support`, click "Clear startup cache", and restart.
+4. Quit Zen and reopen it. If the panel still looks stock, open `about:support`, click "Clear startup cache", and restart.
 
 </details>
