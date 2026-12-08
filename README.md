@@ -1,14 +1,33 @@
-# Tabdeck for Zen
+# Tabdeck
 
-A Zen Browser mod that restyles the Ctrl+Tab panel: a card layout inspired by Arc and Dia, tight spacing, a Space-tinted solid panel with a Dia-style lit selection, and an optional icon-only "Lite mode" modeled on the old macOS Cmd+Tab.
+![Tabdeck preview](preview.png)
 
-CSS only. No blur, no animation. It restyles Firefox's built-in panel (`#ctrlTab-panel`), so it adds almost no CPU or GPU cost.
+I built this because Firefox's stock Ctrl+Tab panel feels out of place in Zen and ignores your Space color. Tabdeck turns it into a compact row of cards tinted by the active Space, with a clean lighter fill on the selected tab.
 
-## Install (macOS, about 3 min)
+It's plain CSS with no blur and no transition delay, so moving between tabs stays instant. If you'd rather skip thumbnails, there's also a Lite mode that turns the panel into a centered icon dock like macOS Cmd+Tab.
 
-1. In Zen, open `about:support`, find "Profile Folder", click "Open Folder".
-2. Create `chrome/zen-themes/b3c1f8a2-6d4e-4f7a-9a52-2e7c1d0a8f31/` and put `chrome.css`, `preferences.json`, and `theme.json` inside.
-3. In the profile root, open (or create) `zen-themes.json` and add this entry next to any existing ones:
+## Setup
+
+1. Install Tabdeck from Zen Mods (`Settings > Zen Mods > Explore Mods`).
+2. Go to `Settings > General > Tabs` and turn on "Ctrl+Tab cycles through tabs in recently used order".
+3. Disable any other Ctrl+Tab mod (like Better CtrlTab Panel) so they don't fight each other.
+
+## Options
+
+In `Settings > Zen Mods > Tabdeck`, you can toggle "Lite mode (icons only, no thumbnails)" if you want a smaller dock without tab previews.
+
+## Good to know
+
+- Firefox has a hard-coded 200 ms delay before the panel pops up, so a quick tap still jumps straight to your last tab.
+- Zen binds `Ctrl+Shift+Tab` to "Show all tabs", which CSS can't override for reverse cycling.
+- Built and tested on macOS (Zen 1.25.1b). It should work on Windows and Linux too, I just haven't tested those yet.
+
+<details>
+<summary>Manual install (for local testing)</summary>
+
+1. Open `about:support` in Zen, find "Profile Folder", and click "Open Folder".
+2. Create `chrome/zen-themes/b3c1f8a2-6d4e-4f7a-9a52-2e7c1d0a8f31/` and copy `chrome.css`, `preferences.json`, and `theme.json` inside.
+3. Open (or create) `zen-themes.json` in the profile root and add this entry next to any existing ones:
 
 ```json
 "b3c1f8a2-6d4e-4f7a-9a52-2e7c1d0a8f31": {
@@ -23,20 +42,6 @@ CSS only. No blur, no animation. It restyles Firefox's built-in panel (`#ctrlTab
 }
 ```
 
-4. Quit Zen (Cmd+Q) and reopen. If the panel still looks stock, open `about:support`, click "Clear startup cache", then restart.
-5. Settings > General > Tabs: turn ON "Ctrl+Tab cycles through tabs in recently used order".
-6. Disable the Better CtrlTab Panel mod if you have it, so the two don't fight.
+4. Quit Zen (`Cmd+Q`) and reopen it. If the panel still looks stock, open `about:support`, click "Clear startup cache", and restart.
 
-After you edit `chrome.css`: quit Zen, replace the file, reopen, then switch the mod off and on in Settings > Zen Mods so Zen rebuilds its generated stylesheet.
-
-## Options
-
-Settings > Zen Mods > Tabdeck:
-
-- "Lite mode (icons only, no thumbnails)"
-
-## Known limits
-
-- Firefox waits 200 ms (hard-coded) before showing the panel. CSS cannot change that.
-- Ctrl+Shift+Tab is bound to "Show all tabs" in Zen, so reverse cycling needs a core change.
-- Tested on macOS only.
+</details>

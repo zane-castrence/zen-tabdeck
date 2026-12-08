@@ -1,7 +1,7 @@
 {
   "id": "b3c1f8a2-6d4e-4f7a-9a52-2e7c1d0a8f31",
   "name": "Tabdeck",
-  "description": "Card-style Ctrl+Tab switcher that follows the current Space color. Tight spacing, readable contrast, optional icon-only lite mode.",
+  "description": "Card-style Ctrl+Tab switcher tinted by your Space color, with an optional icon-only Lite mode.",
   "author": "Zane",
   "version": "0.8.0",
   "style": "chrome.css",
