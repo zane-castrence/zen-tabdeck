@@ -10,11 +10,13 @@ It's plain CSS with no blur and no transition delay, so moving between tabs stay
 
 No extra tools or terminal commands needed.
 
-1. Download [chrome.css](chrome.css) (click the file, then click the download button at the top right).
+1. [Download userChrome.css](https://github.com/zane-castrence/zen-tabdeck/releases/latest/download/userChrome.css).
 2. In Zen, open `about:support`, find "Profile Folder", and click "Open Folder".
-3. Open the `chrome` folder inside (create one if it isn't there), rename `chrome.css` to `userChrome.css`, and drop it in. If you already have a `userChrome.css`, paste the contents of `chrome.css` at the bottom instead.
+3. Open the `chrome` folder inside (create one if it isn't there) and drop `userChrome.css` into it. If you already have a `userChrome.css`, open the downloaded file and paste its contents at the bottom of yours instead.
 4. Open `about:config`, search for `toolkit.legacyUserProfileCustomizations.stylesheets`, and make sure it's set to `true`.
 5. Go to `Settings > General > Tabs` and turn on "Ctrl+Tab cycles through tabs in recently used order", then restart Zen.
+
+If you already use [Sine](https://github.com/CosmoCreeper/Sine), you can install directly from `zane-castrence/zen-tabdeck` instead.
 
 If you have another Ctrl+Tab mod installed (like Better CtrlTab Panel), disable it so the two don't clash.
 
