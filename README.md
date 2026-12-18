@@ -34,12 +34,12 @@ Want a smaller icon-only dock without thumbnails? Open `about:config`, type `mod
 <summary>Install as a local Zen Mod instead (adds a checkbox in Settings)</summary>
 
 1. Open `about:support` in Zen, find "Profile Folder", and click "Open Folder".
-2. Create `chrome/zen-themes/b3c1f8a2-6d4e-4f7a-9a52-2e7c1d0a8f31/` and copy `chrome.css`, `preferences.json`, and `theme.json` inside.
+2. Create `chrome/zen-themes/tabdeck/` and copy `chrome.css`, `preferences.json`, and `theme.json` inside.
 3. Open (or create) `zen-themes.json` in the profile root and add this entry next to any existing ones:
 
 ```json
-"b3c1f8a2-6d4e-4f7a-9a52-2e7c1d0a8f31": {
-  "id": "b3c1f8a2-6d4e-4f7a-9a52-2e7c1d0a8f31",
+"tabdeck": {
+  "id": "tabdeck",
   "name": "Tabdeck",
   "author": "Zane",
   "version": "0.8.0",
